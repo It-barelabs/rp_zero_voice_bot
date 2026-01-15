@@ -1,0 +1,15 @@
+[Unit]
+Description=Whisplay Bot (User Service)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/home/itay/Whisplay/example/env/bin/python -u /home/itay/Whisplay/example/bot_half_duplex.py
+WorkingDirectory=/home/itay/Whisplay/example
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/itay/Whisplay/example/.env
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

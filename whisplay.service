@@ -1,0 +1,39 @@
+[Unit]
+Description=Whisplay Bot
+After=network.target sound.target
+Wants=sound.target
+
+[Service]
+Type=simple
+# Note: Do NOT use --debug-screen in service mode - too slow for Pi Zero
+ExecStart=/home/itay/Whisplay/example/env/bin/python -u /home/itay/Whisplay/example/bot_half_duplex.py
+WorkingDirectory=/home/itay/Whisplay/example
+User=itay
+Group=audio
+
+# Priority settings for real-time audio
+Nice=-10
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=50
+IOSchedulingClass=realtime
+IOSchedulingPriority=0
+
+# Audio environment - Force ALSA, bypass PulseAudio
+Environment=PYTHONUNBUFFERED=1
+Environment=SDL_AUDIODRIVER=alsa
+Environment=AUDIODEV=hw:wm8960soundcard
+Environment=ALSA_CARD=wm8960soundcard
+# Disable PulseAudio for this service
+Environment=PULSE_SERVER=none
+EnvironmentFile=-/home/itay/Whisplay/example/.env
+
+# Restart settings
+Restart=always
+RestartSec=5
+
+# Allow real-time scheduling
+LimitRTPRIO=99
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target
